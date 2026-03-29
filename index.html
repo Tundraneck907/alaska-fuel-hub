@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alaska Heating Hub | FNSB Official Utility</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .glass { background: rgba(26, 29, 35, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .gold-glow { box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+        body { background-color: #0A0C10; color: white; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+</head>
+<body class="p-4 max-w-md mx-auto pb-20">
+
+    <div class="text-center py-6">
+        <h1 class="text-[#D4AF37] text-2xl font-black tracking-tighter">ALASKA HEATING HUB</h1>
+        <p class="text-xs text-slate-500 uppercase tracking-widest">Fairbanks • North Pole • Delta</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 mb-6">
+        <div class="glass p-3 rounded-2xl text-center">
+            <p class="text-[10px] text-slate-400 uppercase font-bold">Fairbanks Temp</p>
+            <p class="text-xl font-bold text-blue-400">22°F / -19°F</p>
+        </div>
+        <div class="glass p-3 rounded-2xl text-center border-[#D4AF37]/40">
+            <p class="text-[10px] text-slate-400 uppercase font-bold">Burn Rate</p>
+            <p class="text-xl font-bold text-[#D4AF37]">HIGH (63 HDD)</p>
+        </div>
+    </div>
+
+    <div class="glass p-6 rounded-[2rem] gold-glow mb-6">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="font-bold">Fuel Level</h2>
+            <span id="levelDisplay" class="text-3xl font-black text-[#D4AF37]">75%</span>
+        </div>
+        <input type="range" id="fuelSlider" min="0" max="100" value="75" 
+            class="w-full h-3 bg-slate-800 rounded-full appearance-none accent-[#D4AF37] mb-4">
+        <div id="statusMsg" class="text-xs text-slate-400 italic font-medium">Estimated 22 days of heat remaining.</div>
+    </div>
+
+    <div class="space-y-3">
+        <h3 class="text-[10px] font-black text-slate-500 uppercase px-2 mb-2">Emergency Dispatch</h3>
+        <a href="tel:9074567798" class="flex items-center justify-between glass p-4 rounded-2xl active:scale-95 transition-transform">
+            <div>
+                <p class="font-bold text-sm text-white">Sourdough Fuel</p>
+                <p class="text-[10px] text-slate-500">24/7 Delivery & Burner Service</p>
+            </div>
+            <i class="fas fa-phone text-[#D4AF37]"></i>
+        </a>
+        <a href="tel:9073782300" class="flex items-center justify-between glass p-4 rounded-2xl active:scale-95 transition-transform">
+            <div>
+                <p class="font-bold text-sm text-white">Midnight Sun Heating</p>
+                <p class="text-[10px] text-slate-500">Emergency Burner Repair</p>
+            </div>
+            <i class="fas fa-wrench text-[#D4AF37]"></i>
+        </a>
+    </div>
+
+    <div class="mt-8">
+        <h3 class="text-[10px] font-black text-slate-500 uppercase px-2 mb-4">Winter Survival Guides</h3>
+        <div class="flex overflow-x-auto space-x-4 no-scrollbar pb-4">
+            <div class="min-w-[280px] glass rounded-2xl overflow-hidden border-red-500/30">
+                <div class="h-40 bg-slate-800 flex items-center justify-center text-xs text-slate-500">
+                    [Infographic: What Not To Do at -40°F]
+                </div>
+                <div class="p-3 bg-[#1A1D23]">
+                    <p class="font-bold text-sm uppercase">Extreme Cold Safety</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('fuelSlider');
+        const display = document.getElementById('levelDisplay');
+        const msg = document.getElementById('statusMsg');
+
+        slider.oninput = function() {
+            display.innerHTML = this.value + "%";
+            const days = Math.round((this.value / 100) * 30);
+            if (this.value < 20) {
+                msg.innerHTML = "⚠️ CRITICAL: Refill immediately to prevent line freeze.";
+                msg.classList.add('text-red-500');
+            } else {
+                msg.innerHTML = "Estimated " + days + " days of heat remaining.";
+                msg.classList.remove('text-red-500');
+            }
+        }
+    </script>
+</body>
+  </html>
+  
